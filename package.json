@@ -1,0 +1,54 @@
+{
+  "name": "@witnium/vault-verify",
+  "version": "1.2.0",
+  "description": "Independent verifier for Witnium Vault Evidence Packs (format 3): the file and its manifest, bound to the embedded Witnium Chain pack, which @witnium/chain-verify checks.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/witnium/vault-verify.git"
+  },
+  "homepage": "https://github.com/witnium/vault-verify#readme",
+  "bugs": {
+    "url": "https://github.com/witnium/vault-verify/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "witnium-vault-verify": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "SPEC.md",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "build:page": "node web/build.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@witnium/chain-verify": "1.4.3",
+    "hash-wasm": "4.12.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@noble/curves": "1.2.0",
+    "@noble/hashes": "1.3.2",
+    "@types/node": "22.20.5",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vite": "8.3.5",
+    "vitest": "5.0.5"
+  }
+}
