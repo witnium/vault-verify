@@ -1,6 +1,6 @@
 {
   "name": "@witnium/vault-verify",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Independent verifier for Witnium Vault Evidence Packs (format 3): the file and its manifest, bound to the embedded Witnium Chain pack, which @witnium/chain-verify checks.",
   "license": "MIT",
   "repository": {

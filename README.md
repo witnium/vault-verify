@@ -4,6 +4,8 @@ Verifies a Witnium Vault Evidence Pack (format 3) against the file it covers, wi
 
 A pack holds the version's manifest and the Witnium Chain verification pack, both exactly as issued. This verifier checks Witnium Vault's layer (the file and its manifest) and hands the Chain pack to [`@witnium/chain-verify`](https://www.npmjs.com/package/@witnium/chain-verify), which checks the witness, its signer, its Besu block and its Ethereum anchor. It then binds the two, so a genuine Chain pack for another witness never passes beside a self-consistent file. The only network access is the Ethereum RPC endpoint you choose.
 
+From 1.2.1 on, every version is published to npm only by this repository's release workflow, with [npm provenance](https://docs.npmjs.com/generating-provenance-statements): `npm audit signatures` confirms that the tarball you installed was built from this repository at its release tag. (1.2.0, the first version, was published by hand.)
+
 ## In the browser
 
 **https://witnium.github.io/vault-verify/** is the same verifier as one self-contained page: drop in the pack and the file, and your browser does the math. It is served by GitHub from this repository's release, byte for byte; for a check that relies on neither GitHub nor Witnium, download `witnium-vault-verify.html` from the [latest release](https://github.com/witnium/vault-verify/releases/latest), compare it with the release's `SHA256SUMS` (`shasum -a 256 -c SHA256SUMS`) and open it from disk. See [`web/README.md`](web/README.md).
